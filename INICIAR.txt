@@ -1,0 +1,10 @@
+BUSCA DE FOTOS POR ROSTO — V8
+
+A V8 mantém o reconhecimento YuNet + SFace da V7 e adiciona pesquisa por link de pasta pública do Google Drive.
+
+Para iniciar:
+1. Abra a pasta no VS Code.
+2. Use INICIAR.bat ou execute backend e frontend manualmente.
+3. No navegador, escolha a foto de referência.
+4. Em Origem das fotos, escolha Pasta do computador ou Google Drive.
+5. Para Drive, cole o link da pasta e deixe o compartilhamento como Qualquer pessoa com o link. Leitor é suficiente; Editor também funciona, mas não é necessário.
