@@ -2,6 +2,5 @@ fastapi==0.168.4
 uvicorn[standard]==0.34.0
 opencv-contrib-python==4.10.0.84
 numpy==1.26.4
-Pillow==13.0.0
 python-multipart==0.0.31
 gdown==6.1.0

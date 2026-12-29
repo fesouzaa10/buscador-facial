@@ -561,6 +561,7 @@ def cleanup_previous_drive_results():
             pass
 
 
+
 def copy_results(result_ids: list[int], destination: str):
     dest = Path(destination).expanduser().resolve()
     dest.mkdir(parents=True, exist_ok=True)
@@ -568,13 +569,29 @@ def copy_results(result_ids: list[int], destination: str):
     with _lock:
         items = list(state["results"])
 
-    selected = [x for x in items if x["id"] in set(result_ids)]
+    selected_ids = set(result_ids)
+    selected = [x for x in items if x["id"] in selected_ids]
+
     copied = 0
+
     for item in selected:
-        source = Path(item["full_path"])
+        source = Path(item["full_path"]).resolve()
+
         if not source.is_file():
             continue
-        target = dest / item["relative_path"]
+
+        relative = Path(item["relative_path"])
+
+        # Impede caminhos absolutos e tentativas de sair da pasta.
+        if relative.is_absolute() or ".." in relative.parts:
+            continue
+
+        target = (dest / relative).resolve()
+
+        # Confirma que o destino continua dentro da pasta escolhida.
+        if not target.is_relative_to(dest):
+            continue
+
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(source, target)
         copied += 1
